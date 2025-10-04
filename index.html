@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sensational Workflow Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        overscroll-behavior: none; /* Prevents bounce on scroll */
+        background-color: #0D0D0F;
+        color: #E0E0E0;
+      }
+      @import url('https://rsms.me/inter/inter.css');
+
+      .stealth-background {
+        background: radial-gradient(ellipse at top left, rgba(30, 26, 42, 0.5) 0%, transparent 40%),
+                    radial-gradient(ellipse at bottom right, rgba(26, 32, 42, 0.5) 0%, transparent 40%),
+                    #0D0D0F;
+      }
+      
+      @keyframes gradient-pulse {
+        0% { stroke-dashoffset: 1000; }
+        100% { stroke-dashoffset: 0; }
+      }
+      
+      .animated-pulse-path {
+          stroke-dasharray: 10;
+          stroke-dashoffset: 100;
+          animation: gradient-pulse 1.5s ease-out infinite;
+      }
+
+      .node-container {
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease, border-color 0.3s ease,
+                    top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .node-container.is-dragging {
+        transition: transform 0.3s ease, filter 0.3s ease, border-color 0.3s ease;
+      }
+      .node-container.node-selected {
+        transform: scale(1.03);
+        filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.5));
+        border-color: rgba(34, 197, 94, 0.6);
+      }
+      .node-container.node-active {
+         transform: scale(1.05);
+         filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.6));
+         border-color: rgba(59, 130, 246, 0.7);
+      }
+      .node-container:not(.node-selected):not(.node-active):hover {
+        transform: scale(1.02);
+      }
+      
+      /* Custom scrollbar for details panel */
+      .details-panel-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .details-panel-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .details-panel-scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 4px;
+      }
+      .details-panel-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

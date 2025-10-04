@@ -1,0 +1,5 @@
+{
+  "name": "N8N JSON | VISUALIZER",
+  "description": "An application to visually simulate a workflow from a JSON structure, similar to n8n. Paste your workflow JSON on the left to see it rendered as a connected graph of nodes on the right.",
+  "requestFramePermissions": []
+}
